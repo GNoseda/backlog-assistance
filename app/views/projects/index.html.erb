@@ -1,0 +1,11 @@
+<h1>Proyectos</h1>
+
+<%= link_to "Nuevo Proyecto", new_project_path %>
+
+<ul>
+  <% @projects.each do |project| %>
+    <li>
+      <%= link_to project.name, project_path(project) %>
+    </li>
+  <% end %>
+</ul>

@@ -1,0 +1,44 @@
+<h1>Epic Workspace</h1>
+
+<p><strong>Estado:</strong> <%= @epic_draft.status %></p>
+
+<hr>
+
+<h3>Summary</h3>
+
+<%= form_with model: [@project, @epic_draft], local: true do |f| %>
+  <div>
+    <%= f.text_field :summary, placeholder: "Título de la épica" %>
+  </div>
+
+  <h3>Description</h3>
+
+  <div>
+    <%= f.text_area :description, rows: 12, placeholder: "Aquí se estructurará la épica..." %>
+  </div>
+
+  <br>
+  <%= f.submit "Guardar cambios" %>
+<% end %>
+
+<hr>
+
+<% if @epic_draft.jira_issue_key.present? %>
+  <p>
+    ✅ Creada en Jira:
+    <%= link_to @epic_draft.jira_issue_key,
+        "https://#{ENV['JIRA_DOMAIN']}.atlassian.net/browse/#{@epic_draft.jira_issue_key}",
+        target: "_blank" %>
+  </p>
+<% else %>
+  <%= button_to "Crear en Jira",
+      send_to_jira_project_epic_draft_path(@project, @epic_draft),
+      method: :post %>
+<% end %>
+
+<hr>
+
+<h3>Chat (Próximamente)</h3>
+<p>
+  👋 Cuéntame cuál es el problema que quieres resolver con esta épica.
+</p>

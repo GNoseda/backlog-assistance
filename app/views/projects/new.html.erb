@@ -1,0 +1,15 @@
+<h1>Nuevo Proyecto</h1>
+
+<%= form_with model: @project do |f| %>
+  <div>
+    <%= f.label :name %><br>
+    <%= f.text_field :name %>
+  </div>
+
+  <div>
+    <%= f.label :jira_project_key %><br>
+    <%= f.text_field :jira_project_key %>
+  </div>
+
+  <%= f.submit "Crear Proyecto" %>
+<% end %>

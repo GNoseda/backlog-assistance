@@ -1,0 +1,2 @@
+module EpicDraftsHelper
+end

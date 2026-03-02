@@ -1,0 +1,15 @@
+<h1><%= @project.name %></h1>
+
+<p>Jira Key: <%= @project.jira_project_key %></p>
+
+<%= link_to "Nueva Epic", new_project_epic_draft_path(@project) %>
+
+<h2>Epics</h2>
+
+<ul>
+  <% @project.epic_drafts.each do |epic| %>
+    <li>
+      <%= link_to epic.summary, project_epic_draft_path(@project, epic) %>
+    </li>
+  <% end %>
+</ul>
